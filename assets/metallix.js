@@ -4,7 +4,7 @@
 const SITE = {
   phone: "+91 96652 01905",
   whatsapp: "919665201905",   /* country code + number, digits only */
-  email: "info@metallix.in",
+  email: "info@metallixindustries.in",
   place: "Pune, Maharashtra"
 };
 
