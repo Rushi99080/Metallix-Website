@@ -2,9 +2,9 @@
 'use strict';
 /* ---- Business details: replace these with the real ones ---- */
 const SITE = {
-  phone: "",
-  whatsapp: "",   /* country code + number, digits only */
-  email: "",
+  phone: "+91 96652 01905",
+  whatsapp: "919665201905",   /* country code + number, digits only */
+  email: "info@metallix.in",
   place: "Pune, Maharashtra"
 };
 
