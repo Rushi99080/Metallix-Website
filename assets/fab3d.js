@@ -28,7 +28,7 @@ function init(){
   sun.position.set(16, 26, 12); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
   const sc = sun.shadow.camera; sc.left = -17; sc.right = 17; sc.top = 17; sc.bottom = -17; sc.near = 1; sc.far = 80; sc.updateProjectionMatrix();
   sun.shadow.bias = -.0008;
-  const rim = new T.DirectionalLight(0xff8a52, .55); rim.position.set(-16, 9, -12);
+  const rim = new T.DirectionalLight(0x9cc0ee, .55); rim.position.set(-16, 9, -12);
   scene.add(sun, rim);
   const ground = new T.Mesh(new T.PlaneGeometry(120, 120), new T.ShadowMaterial({opacity:.4}));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -36,7 +36,7 @@ function init(){
 
   /* ---------- materials ---------- */
   const M = o => { if(o.color !== undefined) o.color = new T.Color(o.color).convertSRGBToLinear(); if(o.emissive !== undefined) o.emissive = new T.Color(o.emissive).convertSRGBToLinear(); return new T.MeshStandardMaterial(o); };
-  const mFrame = M({color:0xff5b14, roughness:.5, metalness:.28});
+  const mFrame = M({color:0x153463, roughness:.5, metalness:.28});
   const mPurlin = M({color:0xbfc6ca, roughness:.42, metalness:.55});
   const mBrace = M({color:0x3a4044, roughness:.6, metalness:.4});
   const mSlab = M({color:0x30363a, roughness:1});

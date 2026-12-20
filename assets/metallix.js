@@ -74,12 +74,12 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && menuOpen) s
 
 /* ---- Isometric drawings (cards, fallbacks) ---- */
 const ISOC = {
-  orange:['#ff8a52','#ff5b14','#c4420c'], graphite:['#5d646a','#3b4146','#262b2f'], steel:['#c9cfd2','#9aa2a7','#6f777c'],
+  navy:['#2a5694','#153463','#0e2547'], orange:['#ff8a52','#ff5b14','#c4420c'], graphite:['#5d646a','#3b4146','#262b2f'], steel:['#c9cfd2','#9aa2a7','#6f777c'],
   chalk:['#ffffff','#e3e6e5','#bfc4c3'], green:['#77917a','#4f6a53','#344a38'], wood:['#c99a6b','#a8774f','#7a5134']
 };
 const tones = hex => [shade(hex, .28), hex, shade(hex, -.25)];
 const ISO = {
-  site20:{L:20,D:8,H:8.5,color:'orange',wins:2,door:'long',endDoors:true},
+  site20:{L:20,D:8,H:8.5,color:'navy',wins:2,door:'long',endDoors:true},
   exec40:{L:40,D:8,H:8.5,color:'graphite',wins:5,door:'long',glassEnd:true},
   sales:{L:20,D:8,H:9.5,color:'chalk',wins:2,door:'long',glassEnd:true},
   security:{L:8,D:8,H:8.5,color:'steel',wins:1,winW:5,door:'end'},
@@ -221,8 +221,8 @@ const hasWash = l => l === 'wash' || l === 'cabinwash' || l === 'home';
 const hasCabin = l => l === 'cabin' || l === 'cabinwash';
 const LAYOUT_MIN = {open:8, wash:10, cabin:16, cabinwash:20, home:20};
 
-const BODY = [['#ff5b14','Signal Orange'],['#3a4044','Graphite'],['#8d959a','Steel Grey'],['#e8eae9','Chalk White'],['#4b664f','Forest Green'],['#1f3550','Navy Blue'],['#c9b48f','Desert Sand'],['#8e3b2c','Brick Red']];
-const TRIM = [['#23282b','Graphite'],['#121416','Black'],['#f2f3f1','White'],['#ff5b14','Signal Orange'],['#8d959a','Steel']];
+const BODY = [['#153463','Metallix Navy'],['#3a4044','Graphite'],['#8d959a','Steel Grey'],['#e8eae9','Chalk White'],['#4b664f','Forest Green'],['#ff5b14','Signal Orange'],['#c9b48f','Desert Sand'],['#8e3b2c','Brick Red']];
+const TRIM = [['#23282b','Graphite'],['#121416','Black'],['#f2f3f1','White'],['#153463','Metallix Navy'],['#8d959a','Steel']];
 const INCOL = [['#f1ede4','Ivory'],['#f7f7f5','White'],['#d9dcdc','Light Grey'],['#c9d3c0','Sage'],['#e3d3b8','Sand'],['#3b4146','Charcoal']];
 const colName = (hex, list) => { const f = list.find(c => c[0].toLowerCase() === String(hex).toLowerCase()); return f ? f[1] : String(hex).toUpperCase(); };
 
@@ -264,7 +264,7 @@ WASH_UI.forEach(r => { MAXP['wash.' + r[0]] = r[4]; ITEMNAME[r[0]] = r[1]; });
 
 const DEF = {
   tpl:'site', len:20, wid:8, hgt:8.5, layout:'open', frame:'box', ins:'puf50', roof:'flat', stairs:false,
-  skin:'corr', color:'#ff5b14', trim:'#23282b', endFace:'doors', door:'ms', doors:1, win:'upvc', wins:2, canopy:false, extLights:true, signOn:true, sign:'METALLIX',
+  skin:'corr', color:'#153463', trim:'#23282b', endFace:'doors', door:'ms', doors:1, win:'upvc', wins:2, canopy:false, extLights:true, signOn:true, sign:'METALLIX',
   wallIn:'pvc', inColor:'#f1ede4', floor:'vinyl', ceil:'pvc',
   furn:{desk:2,mgr:0,visitor:0,reception:0,meet:0,sofa:0,cabinet:1,shelf:0,bed:0,wardrobe:0,bunk:0,dining:0,kitchen:0},
   elec:{light:3,fan:1,ac:1,exhaust:0,sockets:6,wifi:1,inverter:0,cctv:0,tv:0,fridge:0,micro:0,purifier:0,geyser:0,solar:false,tank:false},
@@ -272,12 +272,12 @@ const DEF = {
 };
 const TPL = {
   site:{t:'Site office',s:'20 × 8 ft',code:'SITE',req:'Container office',p:{}},
-  exec:{t:'Executive office',s:'40 × 8 ft',code:'EXEC',req:'Container office',p:{len:40,layout:'cabinwash',color:'#3a4044',trim:'#ff5b14',skin:'sand',endFace:'glass',door:'glass',win:'alu',wins:6,wallIn:'gyp',inColor:'#f7f7f5',floor:'lam',ceil:'gyp',furn:{desk:4,mgr:1,visitor:2,cabinet:2,shelf:1},elec:{light:8,fan:0,ac:3,sockets:16,cctv:2,inverter:1,tv:1,purifier:1,exhaust:1},wash:{wc:1,basin:1}}},
+  exec:{t:'Executive office',s:'40 × 8 ft',code:'EXEC',req:'Container office',p:{len:40,layout:'cabinwash',color:'#3a4044',trim:'#153463',skin:'sand',endFace:'glass',door:'glass',win:'alu',wins:6,wallIn:'gyp',inColor:'#f7f7f5',floor:'lam',ceil:'gyp',furn:{desk:4,mgr:1,visitor:2,cabinet:2,shelf:1},elec:{light:8,fan:0,ac:3,sockets:16,cctv:2,inverter:1,tv:1,purifier:1,exhaust:1},wash:{wc:1,basin:1}}},
   sales:{t:'Sales office',s:'20 × 8 ft · HC',code:'SALE',req:'Sales office',p:{hgt:9.5,color:'#e8eae9',trim:'#23282b',skin:'acp',endFace:'glass',door:'glass',win:'fixed',wins:2,canopy:true,sign:'SALES OFFICE',wallIn:'wood',floor:'tiles',ceil:'slats',furn:{desk:0,cabinet:0,reception:1,sofa:1,visitor:2},elec:{light:5,fan:0,ac:1,tv:1,sockets:8,cctv:2,purifier:1}}},
-  security:{t:'Security cabin',s:'10 × 8 ft',code:'SEC',req:'Security cabin',p:{len:10,color:'#8d959a',trim:'#ff5b14',endFace:'wall',win:'alu',wins:3,sign:'SECURITY',furn:{desk:1,cabinet:0},elec:{light:1,fan:1,ac:0,sockets:4,cctv:4,wifi:0}}},
+  security:{t:'Security cabin',s:'10 × 8 ft',code:'SEC',req:'Security cabin',p:{len:10,color:'#8d959a',trim:'#153463',endFace:'wall',win:'alu',wins:3,sign:'SECURITY',furn:{desk:1,cabinet:0},elec:{light:1,fan:1,ac:0,sockets:4,cctv:4,wifi:0}}},
   home:{t:'Container home',s:'40 × 8 ft · HC',code:'HOME',req:'Container home',p:{len:40,hgt:9.5,layout:'home',skin:'wpc',color:'#4b664f',trim:'#121416',roof:'deck',stairs:true,endFace:'glass',door:'upvc',win:'upvc',wins:5,canopy:true,signOn:false,wallIn:'wood',floor:'lam',ceil:'slats',furn:{desk:0,cabinet:0,bed:1,wardrobe:1,sofa:1,dining:1,kitchen:1},elec:{light:7,fan:2,ac:2,sockets:14,geyser:1,exhaust:2,inverter:1,tv:1,fridge:1,micro:1,purifier:1,solar:true,tank:true},wash:{wc:1,basin:1,shower:1}}},
   labour:{t:'Labour cabin',s:'20 × 8 ft',code:'LAB',req:'Portable cabin',p:{color:'#8d959a',trim:'#23282b',signOn:false,wins:2,win:'louver',ins:'glass',floor:'epoxy',furn:{desk:0,cabinet:1,bunk:2},elec:{light:2,fan:2,ac:0,sockets:6,wifi:0}}},
-  store:{t:'Store room',s:'20 × 8 ft',code:'STR',req:'Portable cabin',p:{color:'#3a4044',trim:'#ff5b14',doors:0,wins:0,ins:'none',signOn:false,floor:'epoxy',wallIn:'gyp',ceil:'gyp',furn:{desk:0,cabinet:2,shelf:3},elec:{light:2,fan:0,ac:0,sockets:2,wifi:0,cctv:1}}},
+  store:{t:'Store room',s:'20 × 8 ft',code:'STR',req:'Portable cabin',p:{color:'#3a4044',trim:'#153463',doors:0,wins:0,ins:'none',signOn:false,floor:'epoxy',wallIn:'gyp',ceil:'gyp',furn:{desk:0,cabinet:2,shelf:3},elec:{light:2,fan:0,ac:0,sockets:2,wifi:0,cctv:1}}},
   blank:{t:'Blank shell',s:'Start from zero',code:'CUS',req:'Container office',p:{signOn:false,furn:{desk:0,cabinet:0},elec:{light:0,fan:0,ac:0,sockets:0,wifi:0}}}
 };
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -725,7 +725,7 @@ function buildStory(){
   const blk = (x, z) => { const w = 1.4, h = y0; return `<polygon points="${pts([[x,h,z],[x+w,h,z],[x+w,h,z+w],[x,h,z+w]])}" fill="#a3a5a1" stroke="#1a1e20" stroke-width=".8"/><polygon points="${pts([[x,0,z+w],[x+w,0,z+w],[x+w,h,z+w],[x,h,z+w]])}" fill="#8a8b87" stroke="#1a1e20" stroke-width=".8"/><polygon points="${pts([[x+w,0,z],[x+w,0,z+w],[x+w,h,z+w],[x+w,h,z]])}" fill="#6f706c" stroke="#1a1e20" stroke-width=".8"/>`; };
   o.push(`<g class="plinth">${blk(0,0)}${blk(L-1.4,0)}${blk(0,D-1.4)}${blk(L-1.4,D-1.4)}</g>`);
   const pin = P(-3.5, 0, D + 3.5);
-  o.push(`<g class="pin"><g transform="translate(${f(pin[0])} ${f(pin[1])})"><path d="M0 0C-6-9-8-12-8-17a8 8 0 1 1 16 0C8-12 6-9 0 0Z" fill="#ff5b14"/><circle cx="0" cy="-17" r="3" fill="#0e1011"/></g></g>`);
+  o.push(`<g class="pin"><g transform="translate(${f(pin[0])} ${f(pin[1])})"><path d="M0 0C-6-9-8-12-8-17a8 8 0 1 1 16 0C8-12 6-9 0 0Z" fill="#153463"/><circle cx="0" cy="-17" r="3" fill="#ffffff"/></g></g>`);
   const V = [[0,yT,0],[L,yT,0],[L,yT,D],[0,yT,D]];
   const edges = [[[0,yT,0],[L,yT,0]],[[L,yT,0],[L,yT,D]],[[L,yT,D],[0,yT,D]],[[0,yT,D],[0,yT,0]],[[0,y0,D],[0,yT,D]],[[L,y0,D],[L,yT,D]],[[L,y0,0],[L,yT,0]],[[0,y0,D],[L,y0,D]],[[L,y0,D],[L,y0,0]]];
   const hidden = [[[0,y0,0],[0,yT,0]],[[0,y0,0],[L,y0,0]],[[0,y0,0],[0,y0,D]]];
@@ -734,7 +734,7 @@ function buildStory(){
   edges.forEach((e, i) => { wire += ln(e[0], e[1], `pathLength="1" style="--i:${i + 3}"`); });
   [[3,6],[9,12.4],[14,17.4]].forEach(r => { wire += ln([r[0],y0+.2,D],[r[1],y0+.2,D],`pathLength="1" style="--i:12"`); });
   wire += '</g>';
-  const col = ['#ff8a52','#ff5b14','#c4420c'];
+  const col = ['#2a5694','#153463','#0e2547'];
   let sk = '<g class="skin">';
   sk += `<g class="f ft"><polygon points="${pts(V)}" fill="${col[0]}" stroke="#1a1e20"/></g>`;
   let fl = `<polygon points="${pts([[0,y0,D],[L,y0,D],[L,yT,D],[0,yT,D]])}" fill="${col[1]}" stroke="#1a1e20"/>`;
@@ -742,7 +742,7 @@ function buildStory(){
   fl += `<polygon points="${pts([[3,y0+.4,D],[6,y0+.4,D],[6,y0+7,D],[3,y0+7,D]])}" fill="#2a2f33"/>`;
   [[9,12.4],[14,17.4]].forEach(w => { fl += `<polygon class="gl" points="${pts([[w[0],y0+3.4,D],[w[1],y0+3.4,D],[w[1],y0+6.4,D],[w[0],y0+6.4,D]])}" stroke="#1a1e20" stroke-width="1.2"/>`; });
   const t0 = P(9, yT - .9, D);
-  fl += `<text transform="matrix(${c.toFixed(4)} .5 0 1 ${f(t0[0])} ${f(t0[1])})" font-family="Saira Stencil One, Impact, sans-serif" font-size="13" fill="#140700" opacity=".85">METALLIX</text>`;
+  fl += `<text transform="matrix(${c.toFixed(4)} .5 0 1 ${f(t0[0])} ${f(t0[1])})" font-family="Saira Stencil One, Impact, sans-serif" font-size="13" fill="#ffffff" opacity=".9">METALLIX</text>`;
   sk += `<g class="f fl">${fl}</g>`;
   let fe = `<polygon points="${pts([[L,y0,0],[L,y0,D],[L,yT,D],[L,yT,0]])}" fill="${col[2]}" stroke="#1a1e20"/>`;
   [[.35,D/2-.08],[D/2+.08,D-.35]].forEach(r => { [r[0]+.9, r[1]-.9].forEach(z => { fe += ln([L,y0+.5,z],[L,yT-.5,z],'stroke="rgba(230,235,237,.75)" stroke-width="1.2"'); }); });
@@ -758,16 +758,16 @@ function buildStory(){
   const dust = [[.7,0,D-.7],[L-.7,0,D-.7],[L-.7,0,.7]].map(p => { const q = P(p[0], p[1], p[2]); return `<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="16" ry="5"/>`; }).join('');
   o.push(`<g class="dust">${dust}</g>`);
   const rd = P(L + 1, 0, D + 4);
-  o.push(`<g class="ready"><rect x="${f(rd[0] - 4)}" y="${f(rd[1] - 14)}" width="104" height="22" rx="2" fill="#ff5b14"/><text x="${f(rd[0] + 48)}" y="${f(rd[1] + 1)}" text-anchor="middle" font-size="10" fill="#140700" letter-spacing="1">READY TO USE</text></g>`);
+  o.push(`<g class="ready"><rect x="${f(rd[0] - 4)}" y="${f(rd[1] - 14)}" width="104" height="22" rx="2" fill="#153463"/><text x="${f(rd[0] + 48)}" y="${f(rd[1] + 1)}" text-anchor="middle" font-size="10" fill="#ffffff" letter-spacing="1">READY TO USE</text></g>`);
   const hook = P(L / 2, yT, D / 2), hy = hook[1] - 70;
-  let cr = `<g class="crane"><line x1="${f(hook[0])}" y1="${f(hy - 400)}" x2="${f(hook[0])}" y2="${f(hy)}" stroke="#959da2" stroke-width="1.6"/><rect x="${f(hook[0] - 8)}" y="${f(hy - 14)}" width="16" height="13" rx="2" fill="#ff5b14"/><path d="M${f(hook[0])} ${f(hy - 1)}v7a5 5 0 1 0 5 5" fill="none" stroke="#ff5b14" stroke-width="2.4"/>`;
+  let cr = `<g class="crane"><line x1="${f(hook[0])}" y1="${f(hy - 400)}" x2="${f(hook[0])}" y2="${f(hy)}" stroke="#959da2" stroke-width="1.6"/><rect x="${f(hook[0] - 8)}" y="${f(hy - 14)}" width="16" height="13" rx="2" fill="#153463"/><path d="M${f(hook[0])} ${f(hy - 1)}v7a5 5 0 1 0 5 5" fill="none" stroke="#153463" stroke-width="2.4"/>`;
   V.forEach(p => { const q = P(p[0], p[1], p[2]); cr += `<line x1="${f(hook[0])}" y1="${f(hy + 8)}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="#959da2" stroke-width="1"/>`; });
   cr += '</g>';
   o.push(cr);
   const vb = [minX - 18, minY - 30, maxX - minX + 36, maxY - minY + 52];
   const sc = P(L / 2, y0 + H / 2, D / 2);
   const sx = (vb[0] + vb[2] - 70) - sc[0], sy = (vb[1] + 40) - sc[1];
-  o.push(`<g class="stamp" style="--sx:${f(sx)}px;--sy:${f(sy)}px"><g transform="translate(${f(sc[0])} ${f(sc[1])})"><rect x="-84" y="-30" width="168" height="60" rx="4" fill="rgba(14,16,17,.55)" stroke="#ff5b14" stroke-width="3"/><rect x="-78" y="-24" width="156" height="48" rx="2" fill="none" stroke="#ff5b14" stroke-width="1"/><text x="0" y="2" text-anchor="middle" font-size="22" fill="#ff5b14" font-family="Saira Stencil One, Impact, sans-serif" letter-spacing="2">APPROVED</text><text x="0" y="17" text-anchor="middle" font-size="8" fill="#ff8a52" letter-spacing="1.5">QUOTE MX-0142 · REV A</text></g></g>`);
+  o.push(`<g class="stamp" style="--sx:${f(sx)}px;--sy:${f(sy)}px"><g transform="translate(${f(sc[0])} ${f(sc[1])})"><rect x="-84" y="-30" width="168" height="60" rx="4" fill="rgba(255,255,255,.88)" stroke="#153463" stroke-width="3"/><rect x="-78" y="-24" width="156" height="48" rx="2" fill="none" stroke="#153463" stroke-width="1"/><text x="0" y="2" text-anchor="middle" font-size="22" fill="#153463" font-family="Saira Stencil One, Impact, sans-serif" letter-spacing="2">APPROVED</text><text x="0" y="17" text-anchor="middle" font-size="8" fill="#0a6ebd" letter-spacing="1.5">QUOTE MX-0142 · REV A</text></g></g>`);
   svg.setAttribute('viewBox', vb.map(f).join(' '));
   svg.innerHTML = o.join('');
 }
@@ -996,7 +996,7 @@ function init3D(){
       g.font = `900 ${fs}px Archivo, Impact, sans-serif`;
       while(g.measureText(text).width > 920 && fs > 30){ fs -= 4; g.font = `900 ${fs}px Archivo, Impact, sans-serif`; }
       g.fillStyle = fg; g.fillText(text, 512, 80);
-      g.fillStyle = '#ff5b14'; g.fillRect(0, 148, 1024, 12);
+      g.fillStyle = '#0a6ebd'; g.fillRect(0, 148, 1024, 12);
       t.needsUpdate = true;
     };
     draw();
@@ -1035,7 +1035,7 @@ function init3D(){
       bed:M({color:0xf3f1ec, roughness:.9}),
       blanket:M({color:0xd9643a, roughness:.9}),
       granite:M({color:0x2b2b2b, roughness:.3, metalness:.1}),
-      brand:M({color:0xff5b14, roughness:.5}),
+      brand:M({color:0x153463, roughness:.5}),
       porcelain:M({color:0xf7f7f5, roughness:.2, metalness:.05}),
       mirror:M({color:0xcfd8dc, roughness:.08, metalness:.9}),
       tank:M({color:0x1b1d1f, roughness:.7}),
@@ -1618,10 +1618,10 @@ function init3D(){
     add(root, endShape(false), endMat(), -HX, 0, 0).rotation.y = Math.PI / 2;
     add(root, endShape(true), endMat(), HX, 0, 0).rotation.y = -Math.PI / 2;
     const banT = liveTex(1024, 192, (g, w, h) => {
-      g.fillStyle = '#16191b'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff5b14'; g.fillRect(0, h - 14, w, 14);
-      g.fillRect(44, 40, 76, 76); g.fillStyle = '#16191b'; g.fillRect(58, 68, 48, 20);
-      g.textBaseline = 'middle'; g.fillStyle = '#eceeed'; g.font = '900 92px Archivo, Impact, sans-serif'; g.fillText('METALLIX', 148, 80);
-      g.fillStyle = '#959da2'; g.font = '500 30px "IBM Plex Mono", ui-monospace, monospace'; g.fillText('FABRICATION SHOP · PUNE · BAY 02', 152, 146);
+      g.fillStyle = '#153463'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.fillRect(0, h - 14, w, 14);
+      g.fillRect(44, 40, 76, 76); g.fillStyle = '#153463'; g.fillRect(58, 68, 48, 20);
+      g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.font = '900 92px Archivo, Impact, sans-serif'; g.fillText('METALLIX', 148, 80);
+      g.fillStyle = '#a9c7ee'; g.font = '500 30px "IBM Plex Mono", ui-monospace, monospace'; g.fillText('FABRICATION SHOP · PUNE · BAY 02', 152, 146);
     }, ['900 92px Archivo', '500 30px "IBM Plex Mono"']);
     add(root, new T.PlaneGeometry(10.5, 1.97), M({map:banT, roughness:.6, emissive:new T.Color(0xffffff), emissiveMap:banT, emissiveIntensity:.18}), -HX + .06, 5.2, 0).rotation.y = Math.PI / 2;
 
@@ -1726,7 +1726,7 @@ function init3D(){
       const cx = bl / 2 + 1.9;
       add(truck, B(4.2, .4, 1.1), mm.black, bl / 2 + 1.1, .95, 0);
       add(truck, B(2.4, 2.5, 2.5), mm.cab, cx + .3, 2.25, 0, true);
-      add(truck, B(2.42, .24, 2.52), M({color:0xff5b14, roughness:.5}), cx + .3, 1.55, 0);
+      add(truck, B(2.42, .24, 2.52), M({color:0x153463, roughness:.5}), cx + .3, 1.55, 0);
       add(truck, B(.06, .95, 2.15), mm.glass, cx + 1.51, 2.85, 0);
       [-1, 1].forEach(s => add(truck, B(1.0, .7, .05), mm.glass, cx + .7, 2.8, s * 1.26));
       add(truck, B(.2, .4, 2.5), mm.dark, cx + 1.55, 1.1, 0);
@@ -2017,7 +2017,7 @@ function init3D(){
     sun.shadow.mapSize.set(1024, 1024);
     const sc = sun.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -12; sc.near = 1; sc.far = 50; sc.updateProjectionMatrix();
     sun.shadow.bias = -.0006;
-    const rim = new T.DirectionalLight(0xff8a52, .6); rim.position.set(-9, 5, -7);
+    const rim = new T.DirectionalLight(0x9cc0ee, .6); rim.position.set(-9, 5, -7);
     const ground = new T.Mesh(new T.PlaneGeometry(80, 80), new T.ShadowMaterial({opacity:.42}));
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
     const pivot = new T.Group(); scene.add(pivot);
