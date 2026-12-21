@@ -7,6 +7,8 @@ const SITE = {
   email: "info@metallixindustries.in",
   place: "Pune, Maharashtra"
 };
+/* Details saved in the admin panel (cms.js) take the place of the ones above */
+if(window.MX_SITE) Object.assign(SITE, window.MX_SITE);
 
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const FINE = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
@@ -44,10 +46,17 @@ function shade(hex, amt){
 }
 function isLight(hex){ const c = String(hex).replace('#',''); const r = parseInt(c.slice(0,2),16), g = parseInt(c.slice(2,4),16), b = parseInt(c.slice(4,6),16); return (r*.299 + g*.587 + b*.114) / 255 > .62; }
 
-/* ---- Business details into the page ---- */
-$$('[data-site]').forEach(el => { el.textContent = SITE[el.dataset.site] || el.textContent; });
+/* ---- Business details into the page (the admin panel can change them: see cms.js) ---- */
 const GENERIC = 'Hello Metallix, I would like a quote for fabrication work.';
-$$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa || GENERIC); a.target = '_blank'; a.rel = 'noopener'; });
+function applySite(){
+  $$('[data-site]').forEach(el => { el.textContent = SITE[el.dataset.site] || el.textContent; });
+  const tel = 'tel:' + String(SITE.phone).replace(/[^\d+]/g, '');
+  $$('a[href^="tel:"]').forEach(a => { a.href = tel; });
+  $$('a[href^="mailto:"]').forEach(a => { a.href = 'mailto:' + SITE.email; });
+  $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa || GENERIC); a.target = '_blank'; a.rel = 'noopener'; });
+}
+applySite();
+window.Metallix = {site:SITE, applySite, waLink};
 $$('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(SITE[b.dataset.copy], '#contactStatus', (b.dataset.copy === 'phone' ? 'Phone number' : 'Email') + ' copied.')));
 
 /* ---- Nav and menu ---- */
@@ -792,7 +801,9 @@ function setStory(n){
 })();
 
 /* ---- Heading word splits, reveals and icon drawing ---- */
-$$('.h2').forEach(h => { h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w"><span style="--d:${i}">${esc(w)}</span></span>`).join(' '); });
+function splitWords(h){ h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w"><span style="--d:${i}">${esc(w)}</span></span>`).join(' '); }
+$$('.h2').forEach(splitWords);
+window.Metallix.splitWords = splitWords;
 function drawIcons(el){
   if(RM || !el.animate) return;
   $$('svg path, svg rect, svg circle, svg ellipse', el).forEach((p, i) => {

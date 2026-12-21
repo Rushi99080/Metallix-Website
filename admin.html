@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Website admin | Metallix Industries</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#153463">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/metallix.css">
+<link rel="stylesheet" href="assets/cms-admin.css">
+</head>
+<body class="adm">
+<header class="adm-top">
+  <div class="adm-in">
+    <a class="adm-brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="5" fill="#fff"/><rect x="9" y="15.5" width="22" height="9" rx="4.5" fill="#153463"/><rect x="9" y="6" width="5" height="5" rx="1" fill="#153463" opacity=".35"/></svg><span><b>METALLIX</b><em>Website admin</em></span></a>
+    <div class="adm-me" id="me" hidden><span id="meEmail"></span><button type="button" class="ab ab-line" id="outBtn">Sign out</button></div>
+    <a class="ab ab-line" href="index.html">View website</a>
+  </div>
+</header>
+
+<main class="adm-main">
+
+  <section class="adm-card adm-narrow" id="vLoad"><p class="adm-muted">Loading the admin panel…</p></section>
+
+  <section class="adm-card adm-narrow" id="vSetup" hidden>
+    <h1>Connect the admin panel</h1>
+    <p>The website is not connected to its database yet. Do this once, it takes about 10 minutes:</p>
+    <ol class="adm-steps">
+      <li>Create a free project at <b>supabase.com</b>, or open a project you already have.</li>
+      <li>Open the file <b>supabase-setup.sql</b> from the website files. Change the email in its last line to your own email.</li>
+      <li>In Supabase open <b>SQL Editor</b>, paste the whole file and press <b>Run</b>.</li>
+      <li>Open <b>Authentication → Users → Add user</b>. Enter the same email and a password, and tick <b>Auto Confirm User</b>.</li>
+      <li>Open <b>Project Settings → API</b>. Copy the <b>Project URL</b> and the <b>anon public</b> key into <b>assets/cms-config.js</b>.</li>
+      <li>Upload the changed file to GitHub, wait a minute, then open this page again.</li>
+    </ol>
+  </section>
+
+  <section class="adm-card adm-narrow" id="vLogin" hidden>
+    <h1>Sign in</h1>
+    <p class="adm-muted">Only the website admin can open this panel.</p>
+    <p class="adm-demo" id="demoNote" hidden>Preview: sign in with any email and a password of 6 or more characters. Nothing you change here reaches the real website.</p>
+    <form id="loginForm" novalidate>
+      <label class="fl"><span>Email</span><input id="loginEmail" type="email" autocomplete="username" required></label>
+      <label class="fl"><span>Password</span><input id="loginPw" type="password" autocomplete="current-password" required></label>
+      <p class="adm-err" id="loginErr" role="alert"></p>
+      <button class="ab ab-main ab-wide" type="submit" id="loginBtn">Sign in</button>
+    </form>
+    <button type="button" class="adm-link" id="forgotBtn">Forgot password?</button>
+    <p class="adm-muted" id="forgotMsg" role="status"></p>
+  </section>
+
+  <section class="adm-card adm-narrow" id="vNoAdmin" hidden>
+    <h1>No admin access</h1>
+    <p><b id="noAdminEmail"></b> is signed in but is not an admin of this website.</p>
+    <p class="adm-muted">To give it access, add this email to the <b>mx_admins</b> table in Supabase (Table Editor → mx_admins → Insert row).</p>
+    <button type="button" class="ab ab-main" id="noAdminOut">Sign in with another account</button>
+  </section>
+
+  <section class="adm-card adm-narrow" id="vRecover" hidden>
+    <h1>Set a new password</h1>
+    <form id="recoverForm" novalidate>
+      <label class="fl"><span>New password</span><input id="recPw" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="fl"><span>Type it again</span><input id="recPw2" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="adm-err" id="recErr" role="alert"></p>
+      <button class="ab ab-main ab-wide" type="submit">Save new password</button>
+    </form>
+  </section>
+
+  <div id="vApp" hidden>
+    <nav class="adm-tabs" aria-label="Admin sections">
+      <a href="#pages" data-tab="pages">Pages</a>
+      <a href="#work" data-tab="work">Work photos</a>
+      <a href="#business" data-tab="business">Business</a>
+      <a href="#account" data-tab="account">Account</a>
+    </nav>
+
+    <section class="adm-tab" id="tab-pages" aria-labelledby="h-pages">
+      <div class="adm-head">
+        <h1 id="h-pages">Pages and text</h1>
+        <p>Open a page in edit mode, click any heading, paragraph, list item or button text and type. Press <b>Save changes</b> at the bottom of the page and it is live for every visitor.</p>
+      </div>
+      <div class="pg-list" id="pageList"></div>
+      <div class="adm-card">
+        <h2>Text you have changed</h2>
+        <p class="adm-muted">Restore any piece of text to how it was originally written.</p>
+        <ul class="chg" id="changeList"></ul>
+        <p class="adm-empty" id="changeEmpty">No text has been changed yet.</p>
+      </div>
+    </section>
+
+    <section class="adm-tab" id="tab-work" aria-labelledby="h-work" hidden>
+      <div class="adm-head">
+        <h1 id="h-work">Work photos</h1>
+        <p>Add photos, videos and 3D designs of past jobs to each service. They show under that service on the Services page. Tick <b>Show on the home page</b> for your best work.</p>
+      </div>
+      <div class="adm-card">
+        <div class="wk-top">
+          <label class="fl"><span>Service</span><select id="svcSel"></select></label>
+          <a class="ab ab-line" id="svcView" href="services.html">See it on the website</a>
+        </div>
+        <div class="drop" id="drop">
+          <input type="file" id="fileIn" multiple accept="image/*,video/mp4,video/webm,video/quicktime,.mov,.glb,model/gltf-binary" hidden>
+          <button type="button" class="ab ab-main" id="pickBtn">Add photos, videos or 3D models</button>
+          <p>or drop files here. Photos are resized to 2000 px before upload. Videos (MP4) and 3D models (.glb) can be up to 50 MB each.</p>
+        </div>
+        <ul class="queue" id="queue"></ul>
+      </div>
+      <p class="adm-empty adm-card" id="workEmpty" hidden>No work added for this service yet. Add the first photo above.</p>
+      <ol class="items" id="items"></ol>
+      <details class="adm-help">
+        <summary>How to export a 3D design as .glb</summary>
+        <ul>
+          <li><b>SketchUp:</b> File → Export → 3D Model → choose glTF Binary (.glb). Older versions need the free “glTF Exporter” extension.</li>
+          <li><b>Blender:</b> File → Export → glTF 2.0, Format: glTF Binary (.glb).</li>
+          <li><b>Fusion 360 / SolidWorks / AutoCAD:</b> export as OBJ or STEP, open it in Blender, then export as .glb.</li>
+          <li>Keep the file under 50 MB. Visitors can turn it with a finger, and on most phones open it in their room with the AR button.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="adm-tab" id="tab-business" aria-labelledby="h-biz" hidden>
+      <div class="adm-head">
+        <h1 id="h-biz">Business details</h1>
+        <p>Used in the header, footer, contact page and every WhatsApp button across the website.</p>
+      </div>
+      <form class="adm-card adm-form" id="bizForm" novalidate>
+        <label class="fl"><span>Phone number, as shown on the website</span><input id="biz-phone" type="tel" autocomplete="off" maxlength="24"></label>
+        <label class="fl"><span>WhatsApp number</span><input id="biz-whatsapp" inputmode="numeric" autocomplete="off" maxlength="15"><small>Country code and number, digits only. Example: 919665201905</small></label>
+        <label class="fl"><span>Email</span><input id="biz-email" type="email" autocomplete="off" maxlength="80"></label>
+        <label class="fl"><span>Workshop location</span><input id="biz-place" autocomplete="off" maxlength="80"></label>
+        <p class="adm-err" id="bizErr" role="alert"></p>
+        <div class="adm-row"><button class="ab ab-main" type="submit">Save details</button><span class="adm-ok" id="bizMsg" role="status"></span></div>
+      </form>
+    </section>
+
+    <section class="adm-tab" id="tab-account" aria-labelledby="h-acct" hidden>
+      <div class="adm-head"><h1 id="h-acct">Account</h1><p>Signed in as <b id="acctEmail"></b>.</p></div>
+      <form class="adm-card adm-form" id="pwForm" novalidate>
+        <h2>Change password</h2>
+        <label class="fl"><span>New password</span><input id="newPw" type="password" autocomplete="new-password" minlength="8"></label>
+        <label class="fl"><span>Type it again</span><input id="newPw2" type="password" autocomplete="new-password" minlength="8"></label>
+        <p class="adm-err" id="pwErr" role="alert"></p>
+        <div class="adm-row"><button class="ab ab-main" type="submit">Change password</button><span class="adm-ok" id="pwMsg" role="status"></span></div>
+      </form>
+      <div class="adm-card">
+        <h2>Add another admin</h2>
+        <p class="adm-muted">In Supabase, add their email to the <b>mx_admins</b> table, then create their login under Authentication → Users → Add user.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/cms-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="assets/cms.js"></script>
+<script src="assets/cms-db.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
